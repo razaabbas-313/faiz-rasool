@@ -16,7 +16,7 @@ function advisorCard(agent) {
   const wa = waDigits(agent.whatsapp);
   return {
     name: agent.name, initials: agent.initials, role: agent.designation || agent.role, photo: agent.photo,
-    phone: agent.phone || (wa ? "+" + wa : ""), email: agent.email, address: agent.officeLocation,
+    phone: agent.phone || (wa ? "+" + wa : ""), phone2: agent.phone2, email: agent.email, address: agent.officeLocation,
   };
 }
 
@@ -154,6 +154,7 @@ function resultView(r, title, agent, card, lang) {
       </div>
       <ul class="sh-contact">
         ${card.phone ? `<li>${icon("phone")}<a href="tel:${esc(card.phone.split(" ").join(""))}" dir="ltr">${esc(card.phone)}</a></li>` : ""}
+        ${card.phone2 ? `<li>${icon("phone")}<a href="tel:${esc(card.phone2.split(" ").join(""))}" dir="ltr">${esc(card.phone2)}</a></li>` : ""}
         ${card.email ? `<li>${icon("mail")}<a href="mailto:${esc(card.email)}" dir="ltr">${esc(card.email)}</a></li>` : ""}
         ${card.address ? `<li>${icon("pin")}<span>${esc(card.address)}</span></li>` : ""}
       </ul>

@@ -5,8 +5,8 @@
 import { STRINGS } from "./i18n.js";
 
 const C = {
-  navy: [29, 34, 84], primary: [140, 28, 50], gold: [255, 154, 168], soft: [245, 241, 246], tint: [250, 248, 251],
-  text: [28, 28, 48], muted: [92, 90, 116], line: [221, 214, 228], white: [255, 255, 255], pale: [206, 209, 236],
+  navy: [0, 58, 134], primary: [0, 79, 182], gold: [168, 221, 255], soft: [243, 246, 250], tint: [248, 251, 254],
+  text: [33, 37, 41], muted: [95, 102, 117], line: [221, 228, 238], white: [255, 255, 255], pale: [224, 240, 255],
 };
 const W = 210, H = 297, M = 14, CW = W - M * 2, FOOT = 40;
 
@@ -163,6 +163,7 @@ export function buildPdf(jsPDF, { result: r, title, card, logo, photo, lang = "e
   const dx = M + 106;
   const lines = [
     card.phone && [s.phone, card.phone, "tel:" + card.phone.split(" ").join("")],
+    card.phone2 && [s.phone, card.phone2, "tel:" + card.phone2.split(" ").join("")],
     card.email && [s.email, card.email, "mailto:" + card.email],
     card.address && [s.address, card.address],
   ].filter(Boolean);

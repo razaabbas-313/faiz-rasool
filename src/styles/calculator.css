@@ -15,7 +15,7 @@ body.in-calc .wa-widget,body.in-calc .wa-bubble,body.in-calc .wa-float{opacity:0
 .ill-row{display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px}
 .ill-age{display:grid;grid-template-columns:auto minmax(0,1fr) 78px;gap:14px;align-items:center;margin-top:14px}
 .ill-age label{font-weight:600;font-size:.9rem}
-.ill-age input[type=number]{width:100%;height:48px;font:inherit;font-weight:700;font-size:1.15rem;text-align:center;color:var(--navy);border:1px solid #b4adc4;border-radius:8px;background:#fff}
+.ill-age input[type=number]{width:100%;height:48px;font:inherit;font-weight:700;font-size:1.15rem;text-align:center;color:var(--navy);border:1px solid #b8c6d8;border-radius:8px;background:#fff}
 .ill-age input[type=range]{--fill:25%;appearance:none;width:100%;height:28px;margin:0;background:transparent;cursor:pointer}
 .ill-age input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--navy) var(--fill),var(--line) var(--fill))}
 .ill-age input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:var(--gold);border:4px solid var(--navy)}
@@ -44,17 +44,17 @@ body.in-calc .wa-widget,body.in-calc .wa-bubble,body.in-calc .wa-float{opacity:0
 
 .ill-live{position:sticky;top:24px;padding:28px;border-radius:20px;background:var(--navy);color:#fff;box-shadow:var(--shadow-lg)}
 .ill-live p{margin:0}
-.ill-k{font-size:.92rem;color:#bcc0e4}
+.ill-k{font-size:.92rem;color:#cfe4fb}
 .ill-big{font-family:var(--display);font-size:clamp(2.2rem,3.6vw,3rem);font-weight:700;line-height:1.15;color:var(--gold);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.ill-small{min-height:3.2em;font-size:.88rem;color:#e3e5f7}
+.ill-small{min-height:3.2em;font-size:.88rem;color:#eaf5ff}
 .ill-live dl{margin:14px 0 22px}
 .ill-live dl div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #ffffff26;font-size:.92rem}
-.ill-live dt{color:#bcc0e4}
+.ill-live dt{color:#cfe4fb}
 .ill-live dd{margin:0;font-weight:700;text-align:right}
 .ill-live .ill-err{margin-bottom:10px;color:#ffd0cc}
 .ill-err{color:var(--bad);font-weight:600;font-size:.9rem;margin:0 0 10px;text-align:center}
 .ill-err:empty{display:none}
-.ill-live .ill-priv{margin-top:12px;text-align:center;font-size:.76rem;color:#bcc0e4}
+.ill-live .ill-priv{margin-top:12px;text-align:center;font-size:.76rem;color:#cfe4fb}
 #ill-out{max-width:860px}
 @media (max-width:899px){
   .ill-grid{grid-template-columns:minmax(0,1fr);gap:12px}
@@ -67,16 +67,16 @@ body.in-calc .wa-widget,body.in-calc .wa-bubble,body.in-calc .wa-float{opacity:0
 @keyframes ill-in{from{opacity:0;transform:translateY(10px)}}
 .ill-sheet dl,.ill-sheet dd{margin:0}
 .ill-sheet p{margin:0}
-.sh-head{padding:26px 30px 58px;background:radial-gradient(90% 120% at 100% 0,#3a2a63,transparent 65%),var(--navy);color:#fff}
+.sh-head{padding:26px 30px 58px;background:radial-gradient(90% 120% at 100% 0,#0897e0,transparent 65%),var(--navy);color:#fff}
 .sh-top{display:flex;justify-content:space-between;align-items:center;gap:14px}
 .sh-logo{flex:none;padding:9px 14px;border-radius:10px;background:#fff}
 .sh-logo img{width:130px}
 .sh-doc{text-align:end}
 .sh-doc h3{margin:0;color:var(--gold);font-size:1.4rem}
-.sh-doc p{font-size:.84rem;color:#ced1ec}
+.sh-doc p{font-size:.84rem;color:#e0f0ff}
 .sh-parties{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:24px}
 .sh-parties div:last-child{text-align:end}
-.sh-parties small{display:block;font-size:.8rem;color:#ced1ec}
+.sh-parties small{display:block;font-size:.8rem;color:#e0f0ff}
 .sh-parties strong{display:block;font-family:var(--display);font-size:1.8rem;line-height:1.2;overflow-wrap:anywhere}
 .sh-parties b{font-size:1.05rem}
 .sh-figures{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;margin:-36px 30px 0!important}
@@ -96,7 +96,7 @@ body.in-calc .wa-widget,body.in-calc .wa-bubble,body.in-calc .wa-float{opacity:0
 .sh-table th{padding:10px 14px;background:var(--soft);color:var(--muted);font-size:.8rem;text-align:start}
 .sh-table td{padding:10px 14px;border-bottom:1px solid var(--line)}
 .sh-table th:last-child,.sh-table td:last-child{text-align:end;white-space:nowrap}
-.sh-table tbody tr:nth-child(even){background:#faf8fb}
+.sh-table tbody tr:nth-child(even){background:#f8fbfe}
 .sh-table tr.total td{font-weight:700;color:var(--navy)}
 .sh-table small{display:none}
 .sh-maturity{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px;padding:14px 18px;border-radius:12px;background:var(--navy);color:#fff;font-weight:700}
@@ -129,7 +129,7 @@ body.in-calc .wa-widget,body.in-calc .wa-bubble,body.in-calc .wa-float{opacity:0
 .sh-av{display:grid;place-items:center;background:var(--primary);font-weight:700;font-size:1.1rem}
 .sh-who small{display:block;font-size:.78rem;color:var(--gold)}
 .sh-who strong{display:block;font-size:1.2rem;line-height:1.3;overflow-wrap:anywhere}
-.sh-who em{display:block;font-size:.78rem;font-style:normal;color:#ced1ec}
+.sh-who em{display:block;font-size:.78rem;font-style:normal;color:#e0f0ff}
 .sh-contact{display:grid;gap:6px;min-width:0}
 .sh-contact:empty{display:none}
 .sh-contact li{display:flex;align-items:center;gap:9px;font-size:.88rem;min-width:0}
@@ -214,7 +214,7 @@ body.in-calc .wa-widget,body.in-calc .wa-bubble,body.in-calc .wa-float{opacity:0
 .ill-lang .ur{font-size:1.1rem}
 @media (max-width:899px){
   .ill-form{overflow:visible}
-  .ill-peek{position:sticky;bottom:8px;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 0;padding:12px 16px;border-radius:12px;background:var(--navy);color:#e3e5f7;font-size:.9rem;box-shadow:var(--shadow-lg)}
+  .ill-peek{position:sticky;bottom:8px;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 0;padding:12px 16px;border-radius:12px;background:var(--navy);color:#eaf5ff;font-size:.9rem;box-shadow:var(--shadow-lg)}
   .ill-peek strong{font-family:var(--display);font-size:1.35rem;color:var(--gold)}
 }
 

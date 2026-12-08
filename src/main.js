@@ -6,7 +6,8 @@ import { calculatorSection, initCalculator } from "./lib/calculator.js";
 import { enhanceSelect } from "./lib/dropdown.js";
 
 const hasWA = !!waDigits(agent.whatsapp);
-const tel = agent.phone ? "tel:" + agent.phone.replace(/[^\d+]/g, "") : "";
+const dial = (n) => "tel:" + n.replace(/[^\d+]/g, "");
+const phones = [agent.phone, agent.phone2].filter(Boolean);
 const UR = (txt) => `<span class="ur" lang="ur" dir="rtl">${txt}</span>`;
 const newTab = 'target="_blank" rel="noopener noreferrer"';
 const link = (url, label, cls = "") => `<a class="${cls}" href="${url}" ${newTab}>${label}<span class="sr"> (opens in a new tab)</span></a>`;
@@ -217,21 +218,24 @@ const bookSec = () => {
   const b = agent.book;
   if (!b) return "";
   const title = b.title || `${agent.name}'s book on insurance`;
+  // Urdu text gets the Nastaliq face and right-to-left direction
+  const say = (v) => (/[؀-ۿ]/.test(v) ? UR(esc(v)) : esc(v));
   const facts = [["Language", b.language], ["Pages", b.pages || ""], ["Delivery", b.delivery]].filter(([, v]) => v);
   return `
 <section id="book" class="sec book" aria-labelledby="book-h">
   <div class="wrap book-grid">
-    <div class="book-stage">
+    <div class="book-stage${b.cover ? " photo" : ""}">
       <div class="book-3d">
         ${b.cover
-          ? `<img src="${esc(b.cover)}" alt="Cover of ${esc(title)}" />`
+          ? `<img src="${esc(b.cover)}" alt="The book ${esc(b.titleEnglish || title)} by ${esc(agent.name)}" width="768" height="1376" loading="lazy" />`
           : `<div class="cover"><span>${esc(b.title || "A book on insurance")}</span><strong>${esc(agent.name)}</strong></div>`}
       </div>
     </div>
     <div>
       <span class="book-tag">Written by ${esc(agent.name)}</span>
-      <h2 id="book-h">${esc(title)}</h2>
-      ${b.subtitle ? `<p class="book-sub">${esc(b.subtitle)}</p>` : ""}
+      <h2 id="book-h">${say(title)}</h2>
+      ${b.titleEnglish ? `<p class="book-en">${esc(b.titleEnglish)}</p>` : ""}
+      ${b.subtitle ? `<p class="book-sub">${say(b.subtitle)}</p>` : ""}
       <p>${esc(b.description || `Order a copy of the book ${agent.name} has written about insurance.`)}</p>
       ${b.highlights.length ? `<ul class="book-points">${b.highlights.map((h) => `<li>${icon("check", "ic-sm")}${esc(h)}</li>`).join("")}</ul>` : ""}
       ${facts.length ? `<dl class="book-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(String(v))}</dd></div>`).join("")}</dl>` : ""}
@@ -298,7 +302,7 @@ const contact = () => `
     </form>
     <ul class="reach">
       ${hasWA ? `<li>${waBtn(`Assalam-o-Alaikum ${agent.name}, I'd like to discuss my options.`, "WhatsApp")}</li>` : ""}
-      ${tel ? `<li><a class="btn btn-ghost-light" href="${tel}">${icon("phone", "ic-sm")} ${esc(agent.phone)}</a></li>` : ""}
+      ${phones.map((n) => `<li><a class="btn btn-ghost-light" href="${dial(n)}">${icon("phone", "ic-sm")} ${esc(n)}</a></li>`).join("")}
       ${agent.email ? `<li><a class="btn btn-ghost-light" href="mailto:${esc(agent.email)}">${icon("mail", "ic-sm")} ${esc(agent.email)}</a></li>` : ""}
     </ul>
   </div>
@@ -309,6 +313,7 @@ const footer = () => `
   <div class="wrap">
     <p class="foot-name">${esc(agent.name)}</p>
     <p>${esc(agent.roleShort)}</p>
+    <p class="foot-contact">${[...phones.map((n) => `<a href="${dial(n)}">${esc(n)}</a>`), agent.email && `<a href="mailto:${esc(agent.email)}">${esc(agent.email)}</a>`].filter(Boolean).join("")}</p>
     <h2>Already a policyholder?</h2>
     <ul>
       <li>${link(official.policyLogin, "Check your policy")}</li>

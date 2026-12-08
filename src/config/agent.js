@@ -12,9 +12,10 @@ export const agent = {
 
   verifiedAffiliation: "", // only once confirmed with State Life
 
-  whatsapp: "", // international digits only, e.g. "923001234567"
-  phone: "",    // e.g. "+92 300 1234567"
-  email: "",
+  whatsapp: "923068687309", // international digits only
+  phone: "+92 306 8687309",
+  phone2: "+92 306 6739544",
+  email: "faizrasoolfr75@gmail.com",
   officeLocation: "",
 
   photo: "", // put the file in /public and write e.g. "/faiz.jpg"
@@ -40,21 +41,22 @@ export const agent = {
 
   // ---- Faiz Rasool's book. Set to null to remove the section. Empty fields are hidden. ----
   book: {
-    title: "",       // the book's title (until then the site says "Faiz Rasool's book on insurance")
-    subtitle: "",
-    cover: "",       // put the cover image in /public and write e.g. "/book.jpg"
+    title: "پیشہ ورانہ سیلز",
+    titleEnglish: "Professional Sales",
+    subtitle: "20 عملی اصول اور کامیابی کا مکمل روڈ میپ",
+    cover: "/book.jpg", // picture of the book in /public
     price: 0,        // in rupees; 0 = "Ask for the price"
     delivery: "",    // e.g. "Delivery across Pakistan in 3 to 5 days"
-    language: "",    // e.g. "Urdu"
+    language: "Urdu",
     pages: 0,
-    description: "", // a short, true summary
+    description: "An Urdu book by Faiz Rasool on professional sales: 20 practical principles and a complete roadmap to success.",
     highlights: [],  // e.g. ["What a nominee is", "How claims work"]
   },
 
   siteTitle: "Faiz Rasool | Life Insurance & Tayyab Takaful Advisor",
   siteDescription: "Calculate an approximate premium, explore family protection and Tayyab Takaful plans, and request a free consultation with Faiz Rasool.",
   siteUrl: "",
-  theme: { navy: "#1d2254" }, // browser toolbar colour
+  theme: { navy: "#004fb6" }, // browser toolbar colour
   privacyNote: "Details you type here stay in your browser and are only used to prepare a message that you choose to send.",
 };
 
